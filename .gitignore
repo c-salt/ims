@@ -1,0 +1,17 @@
+# Environment variables
+.env
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django static files
+/static/
+
+# Database files
+*.sqlite3
+
+# IDE settings
+.vscode/
+.idea/

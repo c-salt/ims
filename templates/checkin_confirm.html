@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Check-in{% endblock %}
+{% block content %}
+<h2>Confirm Check-in</h2>
+<hr>
+<p>Are you sure you want to check in the following item?</p>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ checkout.equipment_item.name }}</h5>
+        <p>Checked out by: <strong>{{ checkout.user.username }}</strong></p>
+        <p>Due date: {{ checkout.due_date|date:"N j, Y" }}</p>
+    </div>
+</div>
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-info">Yes, Check In</button>
+    <a href="{% url 'equipment_detail' checkout.equipment_item.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

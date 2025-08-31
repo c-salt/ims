@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h2>My Dashboard</h2>
+<hr>
+
+<h4>My Pending Requests</h4>
+{% if pending_requests %}
+    <div class="list-group mb-4">
+        {% for req in pending_requests %}
+            <a href="{% url 'equipment_detail' req.equipment_item.pk %}" class="list-group-item list-group-item-action list-group-item-info">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ req.equipment_item.name }}</h5>
+                    <small>Requested: {{ req.request_date|date:"N j, Y" }}</small>
+                </div>
+                <p class="mb-1">Desired return date: {{ req.due_date|date:"N j, Y, P" }}</p>
+                <small class="text-muted">This request is awaiting admin approval.</small>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-secondary">You have no pending checkout requests.</div>
+{% endif %}
+
+<h4>My Checked Out Items</h4>
+{% if active_checkouts %}
+    <div class="list-group">
+        {% for checkout in active_checkouts %}
+            <a href="{% url 'equipment_detail' checkout.equipment_item.pk %}" class="list-group-item list-group-item-action {% if checkout.is_overdue %}list-group-item-danger{% endif %}">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ checkout.equipment_item.name }}</h5>
+                    <small>Due: {{ checkout.due_date|date:"N j, Y, P" }}</small>
+                </div>
+                <p class="mb-1">TAMUK #: {{ checkout.equipment_item.tamuk_inventory_number }}</p>
+                {% if checkout.is_overdue %}
+                    <small class="text-danger fw-bold">This item is overdue!</small>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-secondary">You do not have any equipment checked out.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Welcome - CSALT IMS{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">CSALT Inventory Management</h1>
+        <p class="fs-4">Welcome to the official equipment inventory and checkout system.</p>
+        <a href="{% url 'equipment_list' %}" class="btn btn-primary btn-lg">View Available Equipment</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Request Checkout{% endblock %}
+{% block content %}
+<h2>Request Checkout: {{ item.name }}</h2>
+<p><strong>TAMUK Inventory #:</strong> {{ item.tamuk_inventory_number }}</p>
+<hr>
+<form method="post" class="card card-body">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="{{ form.due_date.id_for_label }}" class="form-label">{{ form.due_date.label }}</label>
+        {{ form.due_date }}
+        <div class="form-text">{{ form.due_date.help_text }}</div>
+    </div>
+    <div class="mb-3">
+        <label for="{{ form.notes.id_for_label }}" class="form-label">{{ form.notes.label }} (Reason for checkout)</label>
+        {{ form.notes }}
+    </div>
+    <button type="submit" class="btn btn-success">Submit Request</button>
+    <a href="{% url 'equipment_detail' item.pk %}" class="btn btn-secondary mt-2">Cancel</a>
+</form>
+{% endblock %}

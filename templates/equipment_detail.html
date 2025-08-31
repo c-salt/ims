@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>{{ item.name }}</h2>
+        <p class="lead">{{ item.description|default:"No description available." }}</p>
+        
+        <h4>Details</h4>
+        <table class="table table-bordered">
+            <tr><th class="w-25">Status</th><td><span class="status-{{ item.status|slugify }}">{{ item.status }}</span></td></tr>
+            <tr><th>Instrument Type</th><td>{{ item.equipment_type.name }}</td></tr>
+            <tr><th>Brand/Manufacturer</th><td>{{ item.brand_manufacturer|default:"N/A" }}</td></tr>
+            <tr><th>Model</th><td>{{ item.model|default:"N/A" }}</td></tr>
+            <tr><th>Manufacturer Serial</th><td>{{ item.serial_number|default:"N/A" }}</td></tr>
+            <tr><th>TAMUK Inventory #</th><td>{{ item.tamuk_inventory_number }}</td></tr>
+            <tr><th>Storage Location</th><td>Room: {{ item.storage_room|default:"N/A" }}, Shelf: {{ item.storage_cabinet_shelf|default:"N/A" }}</td></tr>
+            {% if item.equipment_type.name|lower == 'drone' and item.faa_registration_number %}
+            <tr><th>FAA Registration #</th><td>{{ item.faa_registration_number }}</td></tr>
+            {% endif %}
+        </table>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h5 class="card-title">Actions</h5>
+                {% if item.status == 'Available' %}
+                    <a href="{% url 'request_checkout' item.pk %}" class="btn btn-success w-100">Request Checkout</a>
+                {% elif item.status == 'Reserved' %}
+                    <p class="text-info">This item has a pending checkout request.</p>
+                    {% if pending_request.user == user %}
+                    <p class="small text-muted">You requested this item on {{ pending_request.request_date|date:"N j, Y" }}.</p>
+                    {% endif %}
+                {% elif item.status == 'Checked Out' %}
+                    <p>Checked out by: <strong>{{ active_checkout.user.username }}</strong></p>
+                    <p>Due: {{ active_checkout.due_date|date:"N j, Y" }}</p>
+                    {% if user.is_staff %}
+                    <a href="{% url 'checkin_item' active_checkout.pk %}" class="btn btn-info w-100">Check In Item</a>
+                    {% endif %}
+                {% else %}
+                    <p class="text-muted">Item is currently in repair and cannot be requested.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-4">
+
+<h4>Checkout History</h4>
+{% if history %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Status</th>
+            <th>Request Date</th>
+            <th>Checkout Date</th>
+            <th>Due Date</th>
+            <th>Checkin Date</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for co in history %}
+        <tr>
+            <td>{{ co.user.username }}</td>
+            <td>{{ co.get_status_display }}</td>
+            <td>{{ co.request_date|date:"N j, Y, P" }}</td>
+            <td>{{ co.checkout_date|date:"N j, Y, P"|default:"--" }}</td>
+            <td>{{ co.due_date|date:"N j, Y, P" }}</td>
+            <td>{{ co.checkin_date|date:"N j, Y, P"|default:"--" }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No checkout history for this item.</p>
+{% endif %}
+{% endblock %}

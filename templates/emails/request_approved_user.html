@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Request Approved</title></head>
+<body>
+    <h2>Checkout Request Approved</h2>
+    <p>Hello {{ checkout.user.first_name|default:checkout.user.username }},</p>
+    <p>Your request to check out the following item has been approved and is ready for pickup:</p>
+    <ul>
+        <li><strong>Item:</strong> {{ checkout.equipment_item.name }}</li>
+        <li><strong>TAMUK #:</strong> {{ checkout.equipment_item.tamuk_inventory_number }}</li>
+        <li><strong>Checkout Date:</strong> {{ checkout.checkout_date|date:"N j, Y, P" }}</li>
+        <li><strong>Due Date:</strong> {{ checkout.due_date|date:"N j, Y, P" }}</li>
+        <li><strong>Approved by:</strong> {{ checkout.approved_by.username }}</li>
+    </ul>
+    <p>Thank you,</p>
+    <p>CSALT Lab Management</p>
+</body>
+</html>

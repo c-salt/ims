@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Request Denied</title></head>
+<body>
+    <h2>Checkout Request Denied</h2>
+    <p>Hello {{ request.user.first_name|default:request.user.username }},</p>
+    <p>We're sorry, but your request to check out the following item has been denied:</p>
+    <ul>
+        <li><strong>Item:</strong> {{ request.equipment_item.name }}</li>
+        <li><strong>Request Date:</strong> {{ request.request_date|date:"N j, Y, P" }}</li>
+    </ul>
+    <p>Please contact a lab manager if you have any questions.</p>
+    <p>Thank you,</p>
+    <p>CSALT Lab Management</p>
+</body>
+</html>

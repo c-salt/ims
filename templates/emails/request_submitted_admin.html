@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>New Equipment Request</title></head>
+<body>
+    <h2>New Equipment Checkout Request</h2>
+    <p>A new request has been submitted and requires your approval.</p>
+    <ul>
+        <li><strong>Item:</strong> {{ request.equipment_item.name }}</li>
+        <li><strong>Requested by:</strong> {{ request.user.username }} ({{ request.user.email }})</li>
+        <li><strong>Request Date:</strong> {{ request.request_date|date:"N j, Y, P" }}</li>
+        <li><strong>Desired Due Date:</strong> {{ request.due_date|date:"N j, Y, P" }}</li>
+        <li><strong>Notes:</strong> {{ request.notes|default:"N/A" }}</li>
+    </ul>
+    <p>Please visit the admin dashboard to approve or deny this request.</p>
+</body>
+</html>
